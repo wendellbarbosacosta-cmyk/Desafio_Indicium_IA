@@ -11,12 +11,15 @@ from pathlib import Path
 import matplotlib
 
 matplotlib.use("Agg")
+# Fontes TrueType embutidas (Type 42): renderização fiel em visualizadores web como o do GitHub.
+matplotlib.rcParams["pdf.fonttype"] = 42
 import matplotlib.pyplot as plt  # noqa: E402
 from matplotlib.backends.backend_pdf import PdfPages  # noqa: E402
 from matplotlib.patches import FancyArrowPatch, FancyBboxPatch  # noqa: E402
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
 SAIDA = ROOT_DIR / "docs" / "diagrama_arquitetura_srag.pdf"
+SAIDA_PNG = ROOT_DIR / "docs" / "diagrama_arquitetura_srag.png"  # prévia exibida no README
 
 LARGURA, ALTURA = 100.0, 70.7  # proporção A4 paisagem
 AZUL_ESCURO, AZUL, VERDE, LARANJA, CINZA, ROXO = "#0b1f3a", "#1f6fb2", "#2a9d8f", "#e76f51", "#6c757d", "#6a4c93"
@@ -131,6 +134,7 @@ def pagina_diagrama(pdf: PdfPages) -> None:
     ax.text(50, 3.3, "Fluxo: pedido → Orquestrador ↔ LLM → tools (métricas, SQL, gráficos, notícias) → guardrails e "
             "auditoria em cada passo → validação de saída → relatório com metadados.", ha="center", fontsize=7.6,
             color=AZUL_ESCURO)
+    fig.savefig(SAIDA_PNG, dpi=130)
     pdf.savefig(fig)
     plt.close(fig)
 
@@ -205,7 +209,7 @@ def main() -> None:
         info = pdf.infodict()
         info["Title"] = "Diagrama Conceitual da Arquitetura — Agente SRAG"
         info["Author"] = "Wendell Barbosa Costa"
-    print(f"Diagrama gerado em {SAIDA.relative_to(ROOT_DIR)}")
+    print(f"Diagrama gerado em {SAIDA.relative_to(ROOT_DIR)} e {SAIDA_PNG.relative_to(ROOT_DIR)}")
 
 
 if __name__ == "__main__":

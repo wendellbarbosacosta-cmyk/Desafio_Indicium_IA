@@ -11,20 +11,9 @@ Solução de **IA Generativa baseada em agente** desenvolvida para a Prova de Co
 
 ## 1. Arquitetura
 
-```mermaid
-flowchart LR
-    U[Analista de Saúde] --> O["Agente Orquestrador<br/>LangChain create_agent (LangGraph / ReAct)"]
-    O <--> L["LLM Google Gemini<br/>gemini-3.5-flash-lite"]
-    O --> T1["calcular_metricas_srag<br/>SQL fixo e determinístico"]
-    O --> T2["consultar_banco_srag<br/>SQL validado, somente leitura"]
-    O --> T3["gerar_graficos_srag<br/>Pandas + Matplotlib"]
-    O --> T4["buscar_noticias_srag<br/>DuckDuckGo News estruturado"]
-    T1 & T2 & T3 --> DB[("SQLite srag_dados.db<br/>mode=ro")]
-    T4 --> W[(Web)]
-    O --> R["Relatório + metadados"]
-    O -.-> A["docs/agent_audit.log"]
-    G["Guardrails em código"] -.-> T2 & T4 & R
-```
+[![Diagrama conceitual da arquitetura](docs/diagrama_arquitetura_srag.png)](docs/diagrama_arquitetura_srag.pdf)
+
+*Clique na imagem para abrir o PDF completo (2 páginas, com a especificação dos componentes).*
 
 | Componente | Tecnologia | Papel |
 | :--- | :--- | :--- |
@@ -55,6 +44,7 @@ Desafio_Indicium_IA/
 │   └── dados_srag.csv                    # CSV bruto (NÃO versionado, > 100 MB, ver seção 3)
 ├── docs/
 │   ├── diagrama_arquitetura_srag.pdf     # Diagrama conceitual (A4 paisagem)
+│   ├── diagrama_arquitetura_srag.png     # Prévia do diagrama exibida neste README
 │   ├── relatorio_teste_srag.md           # Relatório gerado pelo agente
 │   ├── grafico_diario_30d.png            # Casos diários – últimos 30 dias da base
 │   ├── grafico_mensal_12m.png            # Casos mensais – janela de 12 meses
