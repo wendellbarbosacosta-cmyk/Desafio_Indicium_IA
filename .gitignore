@@ -1,14 +1,16 @@
 # Chaves e arquivos sensíveis
 .env
 
-# Arquivos muito pesados
+# Dados brutos muito pesados (> 100 MB) – baixar do Open DATASUS (ver README)
 data/dados_srag.*
 data/*.csv
+data/*.tmp.db
 
-# Arquivos do Python e Cache
+# Python, cache e testes
 __pycache__/
 *.pyc
+.pytest_cache/
 
-# Ambientes Virtuais (se utilizar)
+# Ambientes virtuais
 venv/
 .venv/

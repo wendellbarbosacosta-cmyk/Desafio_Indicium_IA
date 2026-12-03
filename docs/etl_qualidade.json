@@ -1,0 +1,37 @@
+{
+  "registros_lidos": 165397,
+  "duplicados_removidos": 0,
+  "datas_invalidas_removidas": 0,
+  "fora_da_janela_removidos": 0,
+  "uf_invalida_anulada": 0,
+  "idade_invalida_anulada": 6,
+  "codigos_fora_do_dominio_anulados": {
+    "EVOLUCAO": 0,
+    "UTI": 0,
+    "VACINA_COV": 0,
+    "VACINA": 0
+  },
+  "registros_finais": 165397,
+  "periodo_inicio": "2024-12-29",
+  "periodo_fim": "2025-06-26",
+  "colunas_mantidas": [
+    "DT_NOTIFIC",
+    "SG_UF_NOT",
+    "IDADE_ANOS",
+    "FAIXA_ETARIA",
+    "EVOLUCAO",
+    "UTI",
+    "VACINA_COV",
+    "VACINA"
+  ],
+  "nulos_por_coluna": {
+    "DT_NOTIFIC": 0,
+    "SG_UF_NOT": 0,
+    "IDADE_ANOS": 6,
+    "FAIXA_ETARIA": 6,
+    "EVOLUCAO": 37470,
+    "UTI": 19011,
+    "VACINA_COV": 25,
+    "VACINA": 11592
+  }
+}
